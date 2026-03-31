@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: condescending-poitras-d639c800d9-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-ab4d55-coll-fa3803bf27724be6a70a1321802574cd/ # e.g. /infallible-naveen-... condescending-poitras-d639c800d9/
+  scaleTargetRef:
+    name: condescending-poitras-d639c800d9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: condescending-poitras-d639c800d9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
